@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Mystery Generator | Case Unknown</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         DETECTIVE HOME SCREEN
+         ===================================== -->
+
+    <div class="home-screen" id="homeScreen">
+
+        <div class="home-menu">
+
+            <p class="menu-eyebrow">THE DETECTIVE'S ARCHIVE</p>
+
+            <h1 class="home-title">
+                MINDTRACE
+            </h1>
+
+            <p class="home-subtitle">
+                Every clue has a story.<br>
+                Every suspect has a secret.
+            </p>
+
+            <button id="continueCaseBtn" class="menu-button primary-button hidden">
+                ↻ &nbsp; Continue Investigation
+            </button>
+            
+            <button id="openCaseBtn" class="menu-button primary-button">
+                ▶ &nbsp; Open a New Case
+            </button>
+            
+            <div id="savedCasePreview" class="saved-case-preview hidden">
+                <p class="section-label">ACTIVE CASE FILE</p>
+                <h3 id="savedCaseTitle">Your investigation awaits</h3>
+                <p id="savedCaseDetails">Your previous investigation is ready to resume.</p>
+            </div>
+
+            <button id="howToPlayBtn" class="menu-button">
+                ▤ &nbsp; How to Play
+            </button>
+
+            <p class="menu-footer">
+                CLASSIFIED · HANDLE WITH CARE
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         EXISTING GAME SCREEN
+         ===================================== -->
+
+    <div class="game-screen hidden" id="gameScreen">
+
+        <header>
+
+            <p class="case-label">AI MYSTERY GENERATOR</p>
+
+            <h1>CASE: UNKNOWN</h1>
+
+            <p class="tagline">
+                Every clue matters.<br>
+                Every suspect is hiding something.
+            </p>
+
+            <button id="generateBtn">
+                🕵️ Generate Mystery
+            </button>
+
+        </header>
+
+
+        <!-- LOADING SCREEN -->
+
+        <div id="loading" class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <p>Creating your mystery...</p>
+
+            <span>The suspects are being prepared 👀</span>
+
+        </div>
+
+
+        <!-- MYSTERY CONTENT -->
+
+        <main id="mystery" class="mystery hidden">
+
+            <!-- CASE INTRODUCTION -->
+
+            <section class="case-intro">
+
+                <p class="section-label">CASE FILE</p>
+
+                <h2 id="title"></h2>
+
+                <p id="description"></p>
+
+            </section>
+
+
+            <!-- SUSPECTS -->
+
+            <section>
+
+                <h3>👥 Suspects</h3>
+
+                <div id="suspects" class="card-grid"></div>
+
+
+                <!-- INTERROGATION PANEL -->
+
+                <div id="interrogationPanel" class="interrogation hidden">
+
+                    <div class="interrogation-header">
+
+                        <div>
+
+                            <p class="section-label">INTERROGATION</p>
+
+                            <h2 id="interrogationSuspect">
+                                Suspect
+                            </h2>
+
+                        </div>
+
+                        <button
+                            id="closeInterrogation"
+                            class="close-btn"
+                            type="button"
+                        >
+                            ✕
+                        </button>
+
+                    </div>
+
+
+                    <!-- CONVERSATION -->
+
+                    <div id="conversation" class="conversation">
+
+                        <div class="suspect-message">
+
+                            <span class="message-label">
+                                SUSPECT
+                            </span>
+
+                            <p>Ask me something...</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION INPUT -->
+
+                    <div class="question-area">
+
+                        <input
+                            type="text"
+                            id="questionInput"
+                            placeholder="Ask the suspect a question..."
+                            autocomplete="off"
+                        >
+
+                        <button id="askQuestion" type="button">
+                            Ask Question
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOCATIONS -->
+
+            <section>
+
+                <h3>📍 Locations</h3>
+
+                <div id="locations" class="location-list"></div>
+
+            </section>
+
+
+            <!-- EVIDENCE -->
+
+            <section>
+
+                <h3>🔎 Evidence</h3>
+
+                <div id="clues" class="clue-list"></div>
+
+            </section>
+        
+        
+
+<!-- =====================================
+     DETECTIVE COMPANION SELECTION
+     ===================================== -->
+
+<section id="companionSelection" class="companion-selection">
+
+    <div class="selection-header">
+        <p class="section-label">INTELLIGENCE DIVISION</p>
+        <h2>Choose Your Detective</h2>
+        <p>
+            Every investigation needs the right partner.
+            Choose who will accompany you.
+        </p>
+    </div>
+
+    <div class="companion-choice-grid">
+
+        <!-- PATRICK JANE -->
+
+        <button
+            type="button"
+            class="companion-choice-card"
+            id="selectJaneBtn"
+            data-companion="jane"
+        >
+            <img
+                src="/MINDTRACE(Patrick).png"
+                alt="Patrick Jane"
+                class="choice-portrait"
+            >
+
+            <div class="choice-details">
+                <h3>Patrick Jane</h3>
+                <span class="choice-role">THE OBSERVER</span>
+                <p>
+                    Witty, perceptive and unconventional.
+                    Notices details others overlook.
+                </p>
+            </div>
+
+            <span class="choice-indicator">SELECT</span>
+        </button>
+
+        <!-- TERESA LISBON -->
+
+        <button
+            type="button"
+            class="companion-choice-card"
+            id="selectLisbonBtn"
+            data-companion="lisbon"
+        >
+            <img
+                src="/MINDTRACE(Teresa).png"
+                alt="Teresa Lisbon"
+                class="choice-portrait"
+            >
+
+            <div class="choice-details">
+                <h3>Teresa Lisbon</h3>
+                <span class="choice-role">THE INVESTIGATOR</span>
+                <p>
+                    Calm, disciplined and logical.
+                    Focuses on facts and practical reasoning.
+                </p>
+            </div>
+
+            <span class="choice-indicator">SELECT</span>
+        </button>
+
+    </div>
+
+    <div class="selection-settings">
+
+        <label for="initialDifficultyPicker">
+            Investigation Difficulty
+        </label>
+
+        <select id="initialDifficultyPicker">
+            <option value="easy">Easy — Guided Detective</option>
+            <option value="medium" selected>Medium — Analytical Detective</option>
+            <option value="hard">Hard — Master Detective</option>
+        </select>
+
+        <button
+            type="button"
+            id="confirmCompanionBtn"
+            class="confirm-companion-btn"
+            disabled
+        >
+            Confirm Detective & Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FLOATING DETECTIVE COMPANION
+     ===================================== -->
+
+<div id="companionWidget" class="companion-widget hidden">
+
+    <button
+        type="button"
+        id="companionLauncher"
+        class="companion-launcher"
+        aria-label="Open detective companion"
+        aria-expanded="false"
+    >
+        <img
+            id="companionAvatar"
+            src="/MINDTRACE(Patrick).png"
+            alt="Selected detective"
+        >
+        <span>Detective Partner</span>
+    </button>
+
+
+    <div
+        id="companionPanel"
+        class="companion-panel"
+        aria-hidden="true"
+    >
+  
+        <div class="companion-panel-header">
+
+            <div class="companion-identity">
+
+                <img
+                    id="companionPanelAvatar"
+                    src="/MINDTRACE(Patrick).png"
+                    alt="Selected detective"
+                >
+
+                <div>
+                    <h3 id="companionName">Patrick Jane</h3>
+                    <p id="companionStatus">THE OBSERVER</p>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeCompanionBtn"
+                aria-label="Close companion"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div class="companion-settings">
+
+            <label for="companionPicker">Change Detective</label>
+
+            <select id="companionPicker">
+                <option value="jane">Patrick Jane</option>
+                <option value="lisbon">Teresa Lisbon</option>
+            </select>
+
+            <label for="difficultyPicker">Investigation Difficulty</label>
+
+            <select id="difficultyPicker">
+                <option value="easy">Easy — Guided Detective</option>
+                <option value="medium" selected>Medium — Analytical Detective</option>
+                <option value="hard">Hard — Master Detective</option>
+            </select>
+
+        </div>
+
+
+        <div class="assistant-mode-tabs">
+
+            <button
+                type="button"
+                id="chatModeBtn"
+                class="active"
+            >
+                Chat
+            </button>
+
+            <button
+                type="button"
+                id="talkModeBtn"
+            >
+                Talk
+            </button>
+
+        </div>
+
+
+        <!-- CHAT MODE -->
+
+        <div id="assistantChatView" class="assistant-chat-view">
+
+            <div
+                id="assistantConversation"
+                class="assistant-conversation"
+            >
+                <div class="assistant-message">
+                    <span class="message-label">DETECTIVE</span>
+                    <p>I'm ready to investigate with you.</p>
+                </div>
+            </div>
+
+            <div class="assistant-question-area">
+
+                <input
+                    type="text"
+                    id="assistantInput"
+                    placeholder="Ask about evidence, suspects or theories..."
+                    autocomplete="off"
+                >
+
+                <button id="askAssistantBtn" type="button">
+                    Ask
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TALK MODE -->
+
+        <div id="assistantTalkView" class="assistant-talk-view hidden">
+
+            <p id="talkStatus">
+                Press the microphone and speak to your detective.
+            </p>
+
+            <button type="button" id="talkButton">
+                🎙 Start speaking
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+            
+<!-- =====================================
+     FINAL ACCUSATION
+     ===================================== -->
+
+<section class="accusation-section" id="accusationSection">
+
+    <div class="accusation-header">
+        <p class="section-label">CASE CONCLUSION</p>
+
+        <h3>⚖️ The Final Accusation</h3>
+
+        <p>
+            Every mystery has an answer.
+            Have you gathered enough evidence to identify the culprit?
+        </p>
+    </div>
+
+    <form id="accusationForm">
+
+        <div class="accusation-field">
+
+            <label for="accusationSuspect">
+                Who do you believe committed the crime?
+            </label>
+
+            <select id="accusationSuspect" required>
+                <option value="" disabled selected>
+                    Select your suspect...
+                </option>
+            </select>
+
+        </div>
+
+        <div class="accusation-field">
+
+            <label for="accusationReason">
+                Present your reasoning
+            </label>
+
+            <textarea
+                id="accusationReason"
+                rows="5"
+                placeholder="Explain the motive, opportunity and evidence that support your accusation..."
+                required
+            ></textarea>
+
+        </div>
+
+        <p class="accusation-warning">
+            Make sure you have reviewed the evidence.
+            Your accusation will be submitted for evaluation.
+        </p>
+
+        <button
+            type="submit"
+            id="submitAccusationBtn"
+            class="accusation-submit-btn"
+        >
+            ⚖️ Submit Final Accusation
+        </button>
+
+    </form>
+
+    <div id="accusationResult" class="accusation-result hidden"></div>
+</section>
+
+<!-- QUIT INVESTIGATION / SOLUTION REVEAL -->
+
+<section id="quitConfirmation" class="quit-confirmation hidden">
+
+    <h2>End This Investigation?</h2>
+
+    <p>
+        Are you sure you want to quit?
+        The complete mystery solution will be revealed.
+    </p>
+
+    <button id="confirmQuitBtn" type="button">
+        Reveal Solution & Quit
+    </button>
+
+    <button id="cancelQuitBtn" type="button">
+        Continue Investigation
+    </button>
+
+</section>
+
+<section id="solutionReveal" class="solution-reveal hidden">
+
+    <p class="section-label">CASE CLOSED</p>
+
+    <h2>🔍 The Truth Behind the Mystery</h2>
+
+    <div id="solutionContent"></div>
+
+    <button id="returnHomeBtn" type="button">
+        Return to Detective's Archive
+    </button>
+
+</section>
+
+<button id="quitInvestigationBtn" class="quit-investigation-btn" type="button">
+                ✕ &nbsp; Quit Investigation
+            </button>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

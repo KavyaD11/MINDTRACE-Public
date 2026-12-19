@@ -1,0 +1,1954 @@
+/* ==========================================
+   AI MYSTERY GENERATOR
+   Dark cinematic detective theme
+   ========================================== */
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080808;
+    --panel: #131313;
+    --panel-light: #1b1b1b;
+    --border: #37302a;
+    --text: #eee7dc;
+    --muted: #a69a89;
+    --gold: #c58b52;
+    --red: #762323;
+    --red-hover: #92302a;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==========================================
+   HOME SCREEN
+   ========================================== */
+
+.home-screen {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    overflow: hidden;
+
+    background-color: #080808;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(4, 4, 7, 0.9) 0%,
+            rgba(4, 4, 7, 0.58) 32%,
+            rgba(4, 4, 7, 0.12) 72%,
+            rgba(4, 4, 7, 0.08) 100%
+        ),
+        url("Midnight Mystery Caseboard.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.home-menu {
+    position: relative;
+    z-index: 1;
+
+    width: 360px;
+    max-width: 42%;
+    margin-left: 3%;
+    padding: 28px;
+
+    color: var(--text);
+    background: rgba(5, 5, 8, 0.52);
+    border: 1px solid rgba(197, 139, 82, 0.08);
+}
+
+.menu-eyebrow {
+    margin-bottom: 24px;
+
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 1.6;
+}
+
+.home-title {
+    margin: 0 0 22px;
+
+    color: #f1dfbd;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: bold;
+    line-height: 1.03;
+    letter-spacing: 1px;
+    overflow-wrap: break-word;
+
+    text-shadow: 2px 3px 15px #000;
+}
+
+.home-subtitle {
+    margin-bottom: 30px;
+
+    color: #c0ad91;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.menu-button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+
+    margin: 8px 0;
+    padding: 12px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #d7c5a6;
+
+    text-align: left;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+}
+
+.menu-button:hover {
+    border-color: rgba(215, 181, 133, 0.35);
+    background: rgba(255, 231, 195, 0.09);
+    color: #fff0d7;
+    transform: translateX(4px);
+}
+
+.menu-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.primary-button {
+    min-height: 48px;
+    margin: 0 0 18px;
+
+    border-color: #a04b3b;
+    background: var(--red);
+    color: #fff0d7;
+
+    font-size: 16px;
+}
+
+.primary-button:hover {
+    border-color: #c16b51;
+    background: var(--red-hover);
+}
+
+.menu-footer {
+    margin-top: 34px;
+
+    color: #806c53;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   GAME SCREEN LAYOUT
+   ========================================== */
+
+.game-screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 55px 0 70px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #1b1713 0%,
+            #0d0d0d 45%,
+            #080808 100%
+        );
+}
+
+.game-screen.active {
+    display: block;
+}
+
+.game-screen > header,
+.game-screen > .loading,
+.game-screen > main {
+    width: min(1100px, 90%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* GAME HEADER */
+
+.game-screen > header {
+    margin-bottom: 55px;
+    text-align: center;
+}
+
+.case-label,
+.section-label {
+    margin-bottom: 14px;
+
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    line-height: 1.6;
+}
+
+.game-screen > header h1 {
+    margin-bottom: 22px;
+
+    color: #eee7dc;
+    font-size: clamp(34px, 6vw, 68px);
+    line-height: 1.08;
+    letter-spacing: clamp(2px, 0.8vw, 7px);
+    overflow-wrap: anywhere;
+}
+
+.tagline {
+    margin-bottom: 30px;
+
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+#generateBtn {
+    min-height: 46px;
+    padding: 13px 25px;
+
+    border: 1px solid #a04b3b;
+    border-radius: 0;
+    background: var(--red);
+    color: #fff0d7;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#generateBtn:hover {
+    background: var(--red-hover);
+}
+
+
+/* ==========================================
+   LOADING
+   ========================================== */
+
+.loading {
+    padding: 45px 20px;
+    color: #d2c5b3;
+    text-align: center;
+}
+
+.loading p {
+    margin-bottom: 8px;
+}
+
+.loading span {
+    color: #8b7e6d;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 20px;
+
+    border: 3px solid #39312a;
+    border-top-color: var(--gold);
+    border-radius: 50%;
+
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================
+   MYSTERY CONTENT
+   ========================================== */
+
+.mystery {
+    animation: appear 0.45s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-screen section {
+    margin-bottom: 48px;
+}
+
+.game-screen section h3 {
+    margin-bottom: 20px;
+
+    color: #e8ddca;
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.case-intro {
+    margin-bottom: 48px !important;
+    padding: 26px 30px;
+
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.case-intro h2 {
+    margin-bottom: 14px;
+    color: #f0dfc2;
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.2;
+}
+
+.case-intro p:last-child {
+    color: #b5a896;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   SUSPECT CARDS
+   ========================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(180px, 100%), 1fr)
+    );
+    gap: 15px;
+}
+
+.suspect-card {
+    min-width: 0;
+    padding: 20px;
+
+    border: 1px solid #35302b;
+    background: linear-gradient(
+        145deg,
+        #191715,
+        #101010
+    );
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.suspect-card:hover {
+    border-color: #82603d;
+    transform: translateY(-3px);
+}
+
+.suspect-number {
+    margin-bottom: 12px;
+
+    color: #887b6b;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+.suspect-name {
+    color: #eee0ca;
+    font-size: 19px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.investigate-btn {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 18px;
+    padding: 11px;
+
+    border: 1px solid #a04b3b;
+    border-radius: 0;
+    background: #702322;
+    color: #fff0d7;
+
+    font-size: 13px;
+}
+
+.investigate-btn:hover {
+    background: #92302a;
+}
+
+
+/* ==========================================
+   INTERROGATION PANEL
+   ========================================== */
+
+.interrogation {
+    margin-top: 30px;
+    padding: 28px;
+
+    border: 1px solid #44372a;
+    background: #101010;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+
+    animation: appear 0.3s ease;
+}
+
+.interrogation-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #302a24;
+}
+
+.interrogation-header h2 {
+    margin: 0;
+    color: #eddfca;
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.close-btn {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    border: 1px solid #494039;
+    border-radius: 0;
+    background: transparent;
+    color: #d9cbb8;
+
+    font-size: 18px;
+}
+
+.close-btn:hover {
+    background: #eee7dc;
+    color: #111;
+}
+
+
+/* CONVERSATION */
+
+.conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    max-height: 350px;
+    margin-bottom: 20px;
+    padding: 5px;
+
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+}
+
+.suspect-message,
+.player-message {
+    max-width: 85%;
+    padding: 15px 18px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.suspect-message {
+    align-self: flex-start;
+
+    border-left: 3px solid var(--gold);
+    background: #1b1916;
+    color: #e0d5c6;
+}
+
+.player-message {
+    align-self: flex-end;
+
+    border-right: 3px solid #8c302a;
+    background: #e7dfd3;
+    color: #171311;
+}
+
+.message-label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #b68b5c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+.player-message .message-label {
+    color: #762923;
+}
+
+.suspect-message p,
+.player-message p {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+
+/* QUESTION INPUT */
+
+.question-area {
+    display: flex;
+    gap: 10px;
+
+    padding-top: 20px;
+    border-top: 1px solid #302a24;
+}
+
+#questionInput {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 13px 15px;
+
+    border: 1px solid #443a30;
+    border-radius: 0;
+    outline: none;
+
+    background: #181614;
+    color: #eee7dc;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#questionInput:focus {
+    border-color: var(--gold);
+}
+
+#questionInput::placeholder {
+    color: #807467;
+}
+
+#askQuestion {
+    min-height: 46px;
+    padding: 12px 20px;
+
+    border: 1px solid #a04b3b;
+    border-radius: 0;
+    background: var(--red);
+    color: #fff0d7;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#askQuestion:hover {
+    background: var(--red-hover);
+}
+
+
+/* ==========================================
+   LOCATIONS
+   ========================================== */
+
+.location-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.location {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #37302a;
+    background: #151311;
+    color: #d1c1aa;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.location .investigate-btn {
+    width: auto;
+    margin: 0;
+}
+
+
+/* ==========================================
+   EVIDENCE / CLUES
+   ========================================== */
+
+.clue-list {
+    display: grid;
+    gap: 12px;
+}
+
+.clue {
+    padding: 18px 20px;
+
+    border: 1px solid #302a24;
+    background: #151311;
+    color: #d1c6b7;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.clue-number {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   GENERAL FOCUS ACCESSIBILITY
+   ========================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media (max-width: 900px) {
+    .home-menu {
+        width: 340px;
+        max-width: 48%;
+        margin-left: 2%;
+        padding: 22px;
+    }
+
+    .home-title {
+        font-size: clamp(34px, 5vw, 46px);
+    }
+
+    .game-screen {
+        padding-top: 40px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+    .home-screen {
+        align-items: flex-end;
+        min-height: 100vh;
+        min-height: 100svh;
+
+        background-image:
+            linear-gradient(
+                0deg,
+                rgba(4, 4, 7, 0.99) 0%,
+                rgba(4, 4, 7, 0.90) 36%,
+                rgba(4, 4, 7, 0.28) 100%
+            ),
+            url("Midnight Mystery Caseboard.png");
+
+        background-position: 56% center;
+    }
+
+    .home-menu {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 35px 24px 28px;
+
+        border: none;
+        background: linear-gradient(
+            0deg,
+            rgba(5, 5, 8, 0.95),
+            rgba(5, 5, 8, 0.70),
+            transparent
+        );
+    }
+
+    .menu-eyebrow {
+        margin-bottom: 16px;
+        font-size: 9px;
+    }
+
+    .home-title {
+        margin-bottom: 16px;
+        font-size: clamp(39px, 10vw, 52px);
+    }
+
+    .home-subtitle {
+        margin-bottom: 23px;
+        font-size: 13px;
+    }
+
+    .menu-button {
+        min-height: 46px;
+        padding: 13px;
+        font-size: 15px;
+    }
+
+    .menu-footer {
+        margin-top: 23px;
+        font-size: 8px;
+    }
+
+    .game-screen {
+        padding: 32px 0 45px;
+    }
+
+    .game-screen > header,
+    .game-screen > .loading,
+    .game-screen > main {
+        width: 90%;
+    }
+
+    .game-screen > header {
+        margin-bottom: 38px;
+    }
+
+    .game-screen > header h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        letter-spacing: 2px;
+    }
+
+    .tagline {
+        font-size: 15px;
+    }
+
+    .game-screen section {
+        margin-bottom: 36px;
+    }
+
+    .game-screen section h3 {
+        font-size: 22px;
+    }
+
+    .case-intro {
+        padding: 21px;
+        margin-bottom: 36px !important;
+    }
+
+    .case-intro h2 {
+        font-size: 27px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(145px, 100%), 1fr)
+        );
+        gap: 10px;
+    }
+
+    .suspect-card {
+        padding: 15px;
+    }
+
+    .suspect-name {
+        font-size: 17px;
+    }
+
+    .investigate-btn {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .interrogation {
+        padding: 18px;
+    }
+
+    .interrogation-header h2 {
+        font-size: 23px;
+    }
+
+    .conversation {
+        max-height: 320px;
+    }
+
+    .suspect-message,
+    .player-message {
+        max-width: 95%;
+        padding: 13px;
+        font-size: 13px;
+    }
+
+    .question-area {
+        flex-direction: column;
+    }
+
+    #questionInput,
+    #askQuestion {
+        width: 100%;
+    }
+
+    .location {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .location .investigate-btn {
+        flex: 0 0 auto;
+    }
+
+    .clue {
+        padding: 15px;
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* SAVED CASE PREVIEW */
+
+.saved-case-preview {
+    margin: 18px 0;
+    padding: 16px;
+    border-left: 2px solid var(--gold);
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.saved-case-preview h3 {
+    margin-bottom: 8px;
+    color: #f1dfbd;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.saved-case-preview p:last-child {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   LOCATION INVESTIGATION - REDESIGN
+   ========================================== */
+
+.location-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 17px 18px;
+
+    background: linear-gradient(
+        135deg,
+        #191614,
+        #100f0e
+    );
+
+    border: 1px solid #39302a;
+    border-left: 3px solid #a66b3f;
+    border-radius: 4px;
+
+    transition: 0.25s ease;
+}
+
+.location:hover {
+    border-color: #a66b3f;
+    background: #211a16;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.location span {
+    color: #e5d5bd;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.investigate-location-btn {
+    flex-shrink: 0;
+    padding: 10px 15px;
+
+    background: #762724;
+    color: #f5e8d5;
+
+    border: 1px solid #a14a3e;
+    border-radius: 3px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.investigate-location-btn:hover {
+    background: #96352e;
+    border-color: #d18b65;
+    box-shadow: 0 0 12px rgba(166, 59, 48, 0.25);
+}
+
+.investigate-location-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+    transform: none;
+}
+
+
+/* ==========================================
+   FINAL ACCUSATION - CASE SUBMISSION
+   ========================================== */
+
+.accusation-section {
+    position: relative;
+    margin-top: 65px;
+    padding: 32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35, 27, 23, 0.97),
+            rgba(15, 14, 13, 0.98)
+        );
+
+    border: 1px solid #514034;
+    border-top: 3px solid #a66b3f;
+    border-radius: 4px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.accusation-header {
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #41352d;
+}
+
+.accusation-header .section-label {
+    color: #c28a55;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.accusation-header h3 {
+    margin: 12px 0;
+    color: #f0dfc3;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 4vw, 30px);
+}
+
+.accusation-header > p:last-child {
+    max-width: 650px;
+    color: #b8a999;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Form layout */
+
+#accusationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    max-width: 760px;
+}
+
+.accusation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.accusation-field label {
+    color: #e4d2b8;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Suspect dropdown */
+
+#accusationSuspect {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: #151311;
+    color: #ead9c0;
+
+    border: 1px solid #514034;
+    border-radius: 3px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    color-scheme: dark;
+}
+
+#accusationSuspect:hover {
+    border-color: #a66b3f;
+}
+
+/* Reasoning textarea */
+
+#accusationReason {
+    width: 100%;
+    min-height: 145px;
+    padding: 16px;
+
+    background: #151311;
+    color: #eee0cc;
+
+    border: 1px solid #514034;
+    border-radius: 3px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#accusationReason::placeholder {
+    color: #82766a;
+}
+
+#accusationReason:focus,
+#accusationSuspect:focus {
+    border-color: #bd8150;
+    box-shadow: 0 0 0 2px rgba(189, 129, 80, 0.12);
+}
+
+/* Warning text */
+
+.accusation-warning {
+    padding: 13px 16px;
+
+    background: rgba(166, 107, 63, 0.08);
+    border-left: 2px solid #a66b3f;
+
+    color: #b8a999;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Submit button */
+
+.accusation-submit-btn {
+    align-self: flex-start;
+    padding: 15px 25px;
+
+    background: linear-gradient(135deg, #8a302a, #65201e);
+    color: #f7e9d4;
+
+    border: 1px solid #b36a51;
+    border-radius: 3px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.accusation-submit-btn:hover {
+    background: linear-gradient(135deg, #a53c32, #792622);
+    border-color: #d18b65;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(130, 40, 35, 0.25);
+}
+
+.accusation-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result area */
+
+.accusation-result {
+    margin-top: 25px;
+    padding: 22px;
+
+    background: #171512;
+    border: 1px solid #69503b;
+    border-left: 3px solid #a66b3f;
+
+    color: #e8d8c2;
+    line-height: 1.8;
+}
+
+/* Keyboard accessibility */
+
+.investigate-location-btn:focus-visible,
+.accusation-submit-btn:focus-visible {
+    outline: 2px solid #d49b68;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   ACCUSATION RESULT
+========================================== */
+
+.accusation-result {
+    margin-top: 30px;
+    padding: 30px;
+    border: 1px solid #79502f;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #211912, #100e0d);
+    color: #eee0ca;
+    line-height: 1.8;
+    animation: revealCase 0.6s ease;
+}
+
+.accusation-result h2 {
+    color: #e8bd76;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.accusation-result h3 {
+    color: #e8bd76;
+    margin-top: 24px;
+}
+
+.accusation-result p {
+    color: #d4c4ad;
+}
+
+.accusation-result ul {
+    padding-left: 22px;
+}
+
+.accusation-result li {
+    margin-bottom: 10px;
+    color: #d4c4ad;
+}
+
+.incorrect-result {
+    border-left: 4px solid #a64b43;
+}
+
+.correct-result {
+    border: 1px solid #b18a4c;
+    box-shadow: 0 0 25px rgba(177, 138, 76, 0.12);
+}
+
+@keyframes revealCase {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   AGENTIC AI DETECTIVE ASSISTANT
+   ========================================== */
+
+.detective-assistant {
+    background: rgba(20, 17, 15, 0.95);
+    border: 1px solid rgba(190, 130, 75, 0.35);
+    border-radius: 10px;
+    padding: 25px;
+    margin: 40px 0;
+}
+
+.assistant-header h3 {
+    margin: 8px 0;
+    color: #e7bd82;
+}
+
+.assistant-header p {
+    color: #c4b6a5;
+}
+
+.assistant-mode {
+    margin: 22px 0;
+}
+
+.assistant-mode label {
+    display: block;
+    margin-bottom: 10px;
+    color: #e7bd82;
+}
+
+#detectiveMode,
+#assistantInput {
+    width: 100%;
+    padding: 13px;
+    background: #171310;
+    color: #f3e5d1;
+    border: 1px solid #76513b;
+    border-radius: 5px;
+}
+
+.assistant-conversation {
+    min-height: 150px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #100e0c;
+    border: 1px solid #49372a;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.assistant-message {
+    background: #282019;
+    border-left: 3px solid #bd8150;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    color: #eee0cd;
+}
+
+.assistant-message .message-label {
+    color: #d6a36d;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.assistant-question-area {
+    display: flex;
+    gap: 10px;
+}
+
+.assistant-question-area button {
+    padding: 12px 18px;
+    background: #782b27;
+    color: white;
+    border: 1px solid #a35b45;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+    .assistant-question-area {
+        flex-direction: column;
+    }
+}
+
+
+/* ==========================================
+   DETECTIVE CHARACTER SELECTION UI
+   ========================================== */
+
+.companion-selection {
+    width: min(900px, 92%);
+    margin: 35px auto;
+    padding: 28px;
+    background: rgba(25, 20, 17, 0.96);
+    border: 1px solid #65452e;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.selection-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.selection-header h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: #ead9bd;
+    margin: 10px 0;
+}
+
+.selection-header p {
+    color: #b9aa98;
+}
+
+.companion-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.companion-choice-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    background: #211b17;
+    border: 1px solid #59412f;
+    border-radius: 10px;
+    color: #ead9bd;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.companion-choice-card:hover {
+    border-color: #d19a58;
+    transform: translateY(-3px);
+}
+
+.companion-choice-card.selected {
+    border: 2px solid #d19a58;
+    background: #302319;
+    box-shadow: 0 0 14px rgba(209, 154, 88, 0.18);
+}
+
+.choice-portrait {
+    width: 115px;
+    height: 145px;
+    flex: 0 0 115px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 7px;
+    border: 1px solid #8a6540;
+}
+
+.choice-details {
+    min-width: 0;
+}
+
+.choice-details h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.choice-role {
+    color: #d5a15f;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.choice-details p {
+    color: #c2b5a5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.choice-indicator {
+    display: block;
+    margin-top: 8px;
+    color: #d5a15f;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.selection-settings {
+    max-width: 450px;
+    margin: 28px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.selection-settings label {
+    color: #d5a15f;
+    font-size: 14px;
+}
+
+.selection-settings select {
+    width: 100%;
+    padding: 12px;
+    background: #171310;
+    color: #ead9bd;
+    border: 1px solid #65452e;
+    border-radius: 6px;
+}
+
+.confirm-companion-btn {
+    padding: 14px;
+    background: #84352c;
+    color: #fff0dc;
+    border: 1px solid #a65c42;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.confirm-companion-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .companion-selection {
+        padding: 18px;
+        margin: 20px auto;
+    }
+
+    .companion-choice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .choice-portrait {
+        width: 95px;
+        height: 125px;
+        flex-basis: 95px;
+    }
+}
+
+/* ==========================================
+   FLOATING DETECTIVE COMPANION
+   ========================================== */
+
+.companion-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: inherit;
+}
+
+.companion-widget.hidden {
+    display: none !important;
+}
+
+/* Floating launcher */
+
+.companion-launcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px 9px 9px;
+    background: #291c16;
+    color: #ead9bd;
+    border: 1px solid #a36b3e;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    transition: 0.2s ease;
+}
+
+.companion-launcher:hover {
+    background: #3a261b;
+    border-color: #d5a15f;
+}
+
+.companion-launcher img {
+    display: block;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    max-width: 44px !important;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 2px solid #bd8952;
+}
+
+/* Companion popup */
+
+.companion-panel {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 65px;
+    width: min(390px, calc(100vw - 32px));
+    height: min(560px, calc(100vh - 110px));
+    flex-direction: column;
+    overflow: hidden;
+    background: #171310;
+    border: 1px solid #795333;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.companion-panel.open {
+    display: flex;
+}
+
+/* Panel header */
+
+.companion-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #251b15;
+    border-bottom: 1px solid #59402b;
+}
+
+.companion-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.companion-identity img {
+    display: block;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px;
+    max-width: 48px !important;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 7px;
+    border: 1px solid #bd8952;
+}
+
+.companion-identity h3 {
+    margin: 0 0 4px;
+    color: #ead9bd;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.companion-identity p {
+    margin: 0;
+    color: #d5a15f;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+#closeCompanionBtn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: #713027;
+    color: #fff0dc;
+    border: 1px solid #a65c42;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Settings */
+
+.companion-settings {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 12px 14px;
+    background: #1c1713;
+}
+
+.companion-settings label {
+    color: #d5a15f;
+    font-size: 12px;
+}
+
+.companion-settings select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    background: #171310;
+    color: #ead9bd;
+    border: 1px solid #684a32;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* Chat and Talk tabs */
+
+.assistant-mode-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #493526;
+}
+
+.assistant-mode-tabs button {
+    flex: 1;
+    padding: 9px;
+    background: #251b15;
+    color: #d7c3a7;
+    border: 1px solid #684a32;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.assistant-mode-tabs button.active {
+    background: #79352c;
+    color: #fff0dc;
+    border-color: #bd7950;
+}
+
+/* Chat area */
+
+.assistant-chat-view {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+}
+
+.assistant-conversation {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 9px;
+    background: #100e0c;
+    border: 1px solid #493526;
+    border-radius: 6px;
+}
+
+.assistant-message,
+.player-message {
+    margin-bottom: 10px;
+    padding: 11px;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+.assistant-message {
+    background: #2a211a;
+    border-left: 3px solid #bd8952;
+    color: #ead9bd;
+}
+
+.player-message {
+    background: #e7dfd2;
+    border-right: 3px solid #8d382f;
+    color: #29201a;
+}
+
+.assistant-message p,
+.player-message p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message-label {
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #d5a15f;
+}
+
+/* Input and Ask button */
+
+.assistant-question-area {
+    display: flex;
+    gap: 8px;
+}
+
+.assistant-question-area input {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px;
+    background: #171310;
+    color: #ead9bd;
+    border: 1px solid #795333;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.assistant-question-area button {
+    padding: 10px 15px;
+    background: #82352c;
+    color: #fff0dc;
+    border: 1px solid #a65c42;
+    border-radius: 5px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.assistant-question-area button:hover,
+#closeCompanionBtn:hover {
+    background: #9a4436;
+}
+
+/* Talk mode */
+
+.assistant-talk-view {
+    flex: 1;
+    padding: 25px 15px;
+    text-align: center;
+    color: #d7c3a7;
+}
+
+#talkButton {
+    margin-top: 20px;
+    padding: 13px 22px;
+    background: #82352c;
+    color: #fff0dc;
+    border: 1px solid #a65c42;
+    border-radius: 6px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#talkButton:hover {
+    background: #9a4436;
+}
+
+/* Disabled controls */
+
+.companion-widget button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .companion-widget {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .companion-panel {
+        width: calc(100vw - 24px);
+        height: min(540px, calc(100vh - 90px));
+    }
+}
+
+
+/* ==========================================
+   QUIT INVESTIGATION BUTTON
+   ========================================== */
+
+.quit-investigation-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+
+    background: #713027;
+    color: #fff0dc;
+
+    border: 1px solid #a65c42;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quit-investigation-btn:hover {
+    background: #923e32;
+    border-color: #d5a15f;
+}
+
+.quit-investigation-btn:active {
+    transform: translateY(1px);
+}
+
+#companionAvatar,
+#companionPanelAvatar {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+}
+
+.home-title {
+    font-size: clamp(1.7rem, 8vw, 3.5rem);
+    white-space: nowrap;
+    letter-spacing: 0;
+    line-height: 1.1;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 400px) {
+    .home-title {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        letter-spacing: -1px;
+    }
+
+    .home-menu {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DETECTIVE HOME SCREEN
+   ========================================== */
+
+.home-screen {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 32px 20px;
+    box-sizing: border-box;
+}
+
+.home-menu {
+    width: min(500px, calc(100vw - 40px));
+    max-width: 500px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 40px);
+    box-sizing: border-box;
+    margin-left: clamp(20px, 4vw, 60px);
+    margin-right: auto;
+}
+
+.home-title {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    white-space: nowrap;
+    letter-spacing: 0;
+    line-height: 1.1;
+}
+
+.menu-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.saved-case-preview {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 400px) {
+    .home-screen {
+        padding: 20px 12px;
+    }
+
+    .home-menu {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .home-title {
+        font-size: clamp(1.8rem, 8vw, 2.3rem);
+    }
+}
